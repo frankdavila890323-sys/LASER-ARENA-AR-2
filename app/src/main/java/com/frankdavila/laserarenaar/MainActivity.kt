@@ -243,7 +243,7 @@ class MainActivity : AppCompatActivity() {
     }
     private fun show(message:String){runOnUiThread{if(::status.isInitialized)status.text=message}}
     private fun label(t:String,c:Int,s:Float,b:Boolean=false)=TextView(this).apply{text=t;textSize=s;setTextColor(c);if(b)setTypeface(null,1)}
-    private fun panel()=android.graphics.drawable.GradientDrawable().apply{setColor(PANEL);cornerRadius=dp(13).toFloat();setStroke(dp(1),0x668FFFFFF)}
+    private fun panel()=android.graphics.drawable.GradientDrawable().apply{setColor(PANEL);cornerRadius=dp(13).toFloat();setStroke(dp(1),0x66FFFFFF)}
     private fun button(t:String,act:()->Unit)=Button(this).apply{text=t;textSize=10f;setOnClickListener{act()}}
     private fun action(t:String,c:Int,act:()->Unit)=Button(this).apply{text=t;textSize=14f;setTextColor(WHITE);setTypeface(null,1);background=android.graphics.drawable.GradientDrawable().apply{setColor(c);cornerRadius=dp(16).toFloat()};setOnClickListener{act()}}
     private fun dp(v:Int)=(v*resources.displayMetrics.density).toInt()
