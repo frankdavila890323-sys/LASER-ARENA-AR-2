@@ -3,30 +3,20 @@ package com.frankdavila.laserarenaar
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.RectF
 import android.view.View
 
-class TargetOverlay(context: Context) : View(context) {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF35D07F.toInt()
-        style = Paint.Style.STROKE
-        strokeWidth = resources.displayMetrics.density * 2.5f
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
-        val cx = width / 2f
-        val cy = height / 2f
-        val radius = minOf(width, height) * 0.105f
-        canvas.drawCircle(cx, cy, radius, paint)
-        canvas.drawCircle(cx, cy, radius * 0.12f, paint)
-        canvas.drawLine(cx - radius * 1.55f, cy, cx - radius * 0.72f, cy, paint)
-        canvas.drawLine(cx + radius * 0.72f, cy, cx + radius * 1.55f, cy, paint)
-        canvas.drawLine(cx, cy - radius * 1.55f, cx, cy - radius * 0.72f, paint)
-        canvas.drawLine(cx, cy + radius * 0.72f, cx, cy + radius * 1.55f, paint)
-        val r = radius * 2.1f
-        paint.alpha = 110
-        canvas.drawRoundRect(RectF(cx-r, cy-r, cx+r, cy+r), radius*.25f, radius*.25f, paint)
-        paint.alpha = 255
+class TargetOverlay(context:Context):View(context){
+    private val p=Paint(Paint.ANTI_ALIAS_FLAG)
+    override fun onDraw(c:Canvas){
+        super.onDraw(c)
+        val x=width/2f;val y=height/2f;val d=resources.displayMetrics.density;val r=17*d
+        p.color=0xFF36D9E8.toInt();p.style=Paint.Style.STROKE;p.strokeWidth=2*d
+        c.drawCircle(x,y,r,p);c.drawCircle(x,y,3*d,p)
+        c.drawLine(x-34*d,y,x-22*d,y,p);c.drawLine(x+22*d,y,x+34*d,y,p)
+        c.drawLine(x,y-34*d,x,y-22*d,p);c.drawLine(x,y+22*d,x,y+34*d,p)
+        p.style=Paint.Style.FILL;p.color=0xCC101820.toInt()
+        c.drawRoundRect(x-100*d,y+42*d,x+100*d,y+66*d,7*d,7*d,p)
+        p.color=0xFF45E08A.toInt();p.textSize=10*d;p.textAlign=Paint.Align.CENTER
+        c.drawText("MIRA · OBJETIVO AÚN NO VALIDADO",x,y+58*d,p)
     }
 }
